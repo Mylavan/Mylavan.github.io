@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Browse breakfast, lunch, and dinner collections in one place.">
+  <title>Meal Table — Breakfast, lunch, and dinner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Meal Table home"><span class="brand-mark" aria-hidden="true">✳</span><span>Meal Table</span></a>
+      <span class="top-note">A little inspiration for your morning</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Your personal food collection</p>
+          <h1 id="page-title">Plan your day,<br>one meal at a time.</h1>
+          <p class="intro">Choose breakfast, lunch, or dinner to open that collection. Browse dishes as visual tiles, search by name or region, and save favourites for later.</p>
+        </div>
+        <aside class="feature-card" aria-label="Collection summary">
+          <span class="feature-label">Meal collections</span>
+          <strong id="feature-title">Breakfast</strong>
+          <span id="hero-count">12 food items</span>
+          <span class="feature-flower" aria-hidden="true">✳</span>
+        </aside>
+      </section>
+
+      <nav class="meal-nav" id="meal-nav" aria-label="Choose a meal collection">
+        <button class="meal-option is-active" type="button" data-meal="Breakfast" aria-pressed="true"><span class="meal-icon" aria-hidden="true">☀</span><span class="meal-copy"><strong>Breakfast</strong><small>Morning favourites</small></span><span class="meal-number" id="breakfast-count">12</span></button>
+        <button class="meal-option" type="button" data-meal="Lunch" aria-pressed="false"><span class="meal-icon" aria-hidden="true">◉</span><span class="meal-copy"><strong>Lunch</strong><small>Midday collection</small></span><span class="meal-number" id="lunch-count">0</span></button>
+        <button class="meal-option" type="button" data-meal="Dinner" aria-pressed="false"><span class="meal-icon" aria-hidden="true">☾</span><span class="meal-copy"><strong>Dinner</strong><small>Evening collection</small></span><span class="meal-number" id="dinner-count">0</span></button>
+      </nav>
+
+      <section aria-label="Browse dishes">
+        <div class="toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search dishes or regions…" autocomplete="off" aria-label="Search dishes or regions"></label>
+          <button class="reset-button" id="reset" type="button">Reset</button>
+        </div>
+        <div class="filters" id="filters" aria-label="Filter by dish type"></div>
+        <div class="section-heading"><h2 id="collection-heading">South Indian breakfast</h2><span class="result-count" id="result-count" aria-live="polite"></span></div>
+        <div class="tile-grid" id="tile-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Meal Table · Your personal food shelf</span><span>Breakfast · Lunch · Dinner</span></footer>
+  </div>
+  <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><div><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2></div><div class="dialog-actions"><button class="delete-recipe" id="delete-recipe" type="button">Delete recipe</button><button class="dialog-close" id="dialog-close" type="button" aria-label="Close recipe details">×</button></div></div>
+    <p class="dialog-note" id="dialog-note"></p>
+    <div class="dialog-layout" id="dialog-layout">
+      <div class="recipe-media" id="dialog-media"><video class="recipe-video" id="dialog-video" controls preload="metadata" playsinline aria-label="Recipe source video" hidden></video><img class="recipe-image" id="dialog-image" alt="" hidden></div>
+      <div class="dialog-columns"><section><h3>Ingredients</h3><ul id="dialog-ingredients"></ul></section><section><h3>Steps</h3><ol id="dialog-steps"></ol></section></div>
+    </div>
+  </dialog>
+</body>
+</html>
